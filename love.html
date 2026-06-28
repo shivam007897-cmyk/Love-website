@@ -1,0 +1,260 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>❤️ I Love You ❤️</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="hearts"></div>
+
+<div class="container" id="page1">
+
+    <div class="teddy">
+        🧸
+    </div>
+
+    <div class="heart">
+        ❤️
+        <h2>I LOVE YOU</h2>
+    </div>
+
+    <h1 class="title">Do You Love Me? ❤️</h1>
+
+    <div class="radio-box">
+
+        <label>
+            <input type="radio" name="love" id="yes" checked>
+            Yes, I Love You ❤️
+        </label>
+
+        <br><br>
+
+        <label>
+            <input type="radio" name="love" id="no">
+            I Don't Love You 💔
+        </label>
+
+    </div>
+
+    <br>
+
+    <button onclick="submitLove()">
+        Submit ❤️
+    </button>
+
+</div>
+
+<div class="container success" id="page2">
+    <h1>🎉 Congratulations 🎉</h1>
+    <h2>Now You Are My Life ❤️</h2>
+    <h3>💖 My Heart's Living Pari 💖</h3>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html><style>*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    height:100vh;
+    background:linear-gradient(135deg,#ff9ecb,#ffcce5,#ffe6f2);
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.container{
+    width:90%;
+    max-width:420px;
+    background:white;
+    border-radius:25px;
+    padding:30px;
+    text-align:center;
+    box-shadow:0 0 25px rgba(255,0,100,.3);
+    position:relative;
+    z-index:10;
+}
+
+.success{
+    display:none;
+}
+
+.teddy{
+    font-size:90px;
+    animation:bounce 2s infinite;
+}
+
+.heart{
+    width:170px;
+    height:170px;
+    background:#ff1744;
+    margin:20px auto;
+    transform:rotate(-45deg);
+    animation:beat .8s infinite;
+    position:relative;
+}
+
+.heart::before,
+.heart::after{
+    content:'';
+    width:170px;
+    height:170px;
+    background:#ff1744;
+    border-radius:50%;
+    position:absolute;
+}
+
+.heart::before{
+    top:-85px;
+    left:0;
+}
+
+.heart::after{
+    left:85px;
+    top:0;
+}
+
+.heart h2{
+    position:absolute;
+    transform:rotate(45deg);
+    color:white;
+    width:100%;
+    top:55px;
+    left:30px;
+    font-size:22px;
+    z-index:2;
+}
+
+.title{
+    color:#ff0066;
+    margin-top:15px;
+    margin-bottom:20px;
+}
+
+.radio-box{
+    font-size:18px;
+    color:#444;
+}
+
+input[type=radio]{
+    transform:scale(1.4);
+    margin-right:8px;
+}
+
+button{
+    margin-top:20px;
+    background:#ff0066;
+    color:white;
+    border:none;
+    padding:15px 35px;
+    font-size:20px;
+    border-radius:50px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    background:#ff3385;
+    transform:scale(1.05);
+}
+
+.hearts{
+    position:fixed;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    z-index:0;
+}
+
+.hearts span{
+    position:absolute;
+    color:#ff0066;
+    font-size:22px;
+    animation:float 8s linear infinite;
+}
+
+@keyframes beat{
+    0%{transform:rotate(-45deg) scale(1);}
+    50%{transform:rotate(-45deg) scale(1.15);}
+    100%{transform:rotate(-45deg) scale(1);}
+}
+
+@keyframes bounce{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-15px);}
+}
+
+@keyframes float{
+    0%{
+        transform:translateY(100vh);
+        opacity:1;
+    }
+    100%{
+        transform:translateY(-120px);
+        opacity:0;
+    }
+}
+
+@media(max-width:500px){
+
+.container{
+    width:95%;
+    padding:20px;
+}
+
+.heart{
+    width:140px;
+    height:140px;
+}
+
+.heart::before,
+.heart::after{
+    width:140px;
+    height:140px;
+}
+
+.heart::before{
+    top:-70px;
+}
+
+.heart::after{
+    left:70px;
+}
+
+.heart h2{
+    font-size:18px;
+    top:45px;
+    left:20px;
+}
+
+button{
+    width:100%;
+}
+
+}
+@keyframes pop{
+    0%{
+        transform:scale(0);
+        opacity:0;
+    }
+    50%{
+        transform:scale(1.4);
+        opacity:1;
+    }
+    100%{
+        transform:scale(2);
+        opacity:0;
+    }
+}</style><script>function submitLove() {
+    document.getElementById("page1").style.display = "none";
+    document.getElementById("page2").style.display = "block";
+}</script>
